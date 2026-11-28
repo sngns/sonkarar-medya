@@ -1,7 +1,7 @@
 # Bölüm 3 miks: sesler (story.js zamanları) + müzik + efekt, satır başına otomatik kısma → mix.wav
 import numpy as np, soundfile as sf, json, re, os
 from scipy.signal import butter, sosfilt
-D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D); SR = 48000; N = SR * 60
+D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D); SR = 48000; N = SR * 75
 story = open(os.path.join(P, 'story.js'), encoding='utf-8').read()
 VO = [(m.group(1), float(m.group(2))) for m in re.finditer(r"\{ id: '(\w+)', t: ([\d.]+)", story)]
 rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)

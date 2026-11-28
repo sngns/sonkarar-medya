@@ -21,8 +21,8 @@ export const LOOKS = {
   amca: { coat: R(['#20140c', '#3c2616', '#5c3c24', '#7e5634', '#9c7048']), shirt: R(['#a89c84', '#d2c6ac', '#efe6d0']), tie: R(['#3a0c0c', '#6a1a16', '#9a2c22']), pants: R(['#20140c', '#3c2616', '#5c3c24']), shoe: R(['#140c08', '#2a1a10', '#40281a']),
     skin: SKIN, hair: R(['#6d6a70', '#9c99a0', '#c8c6cc', '#eceaf0']), hairStyle: 'side', hat: R(['#141210', '#2a2620', '#403a30', '#5a5244']), mustache: true, long: true },
   // Murat Bey (yeni genel müdür): lacivert takım, kırmızı kravat, siyah saç ve bıyık, gözlük
-  murat: { coat: R(['#0a0e1c', '#141c34', '#20304e', '#2e4470', '#405a8c']), shirt: R(['#b8c2d2', '#dfe6f0', '#f6f8fb']), tie: R(['#4a0a0a', '#7a1414', '#b02a22']), pants: R(['#0a0e1c', '#141c34', '#20304e']), shoe: R(['#0c0a08', '#221c16', '#3a3028']),
-    skin: SKIN, hair: R(['#08060a', '#16121a', '#262030', '#3a3242']), hairStyle: 'short', mustache: true, glasses: true, long: true },
+  murat: { coat: R(['#2a2620', '#443c32', '#5e5446', '#7a6e5c', '#968a74']), shirt: R(['#7a8ea0', '#a6b8c8', '#d0dce6']), pants: R(['#1a1a1e', '#2a2a30', '#3c3c44']), shoe: R(['#140c08', '#2a1a10', '#40281a']),
+    skin: SKIN_T, hair: R(['#5a5a60', '#86868c', '#b0b0b6', '#d6d6da']), hairStyle: 'short', mustache: true, glasses: true, long: false },
   // Güvenlik: lacivert üniforma, şapka, esmer
   guard: { coat: R(['#0a1020', '#142040', '#1e3060', '#2c4480', '#3e5aa0']), shirt: R(['#5a78a8', '#8aa8d0', '#c0d4ec']), tie: R(['#0a0a10', '#1a1a24', '#2a2a38']), pants: R(['#0a1020', '#142040', '#1e3060']), shoe: R(['#0c0a08', '#221c16', '#3a3028']),
     skin: SKIN_T, hair: R(['#100a06', '#20140c', '#302014']), hairStyle: 'short', cap: R(['#0a1020', '#142040', '#22346a']), badge: true, long: false },
@@ -61,7 +61,8 @@ function drawPerson(P, E, L, p) {
   P.poly([[17, top], [21, top], [20, top + 7], [18, top + 7]], (x, y) => L.shirt(.8 - (x - 17) * .1, x, y));
   if (L.tie) { P.rect(19, top + 1, 1, 9, L.tie(.6, 0, 0)); P.set(18, top + 1, L.tie(.4, 0, 0)); }
   if (L.badge) { P.rect(12, top + 4, 2, 2, hex('#e2c262')); P.set(12, top + 4, hex('#fff0b0')); }
-  if (L === LOOKS.hero) { P.rect(17, top + 2, 4, 1, L.shirt(.5, 0, 0)); P.rect(19, top + 3, 1, bot - top - 4, L.coat(.25, 0, 0)); }   // fermuar
+  if (L === LOOKS.hero) { P.rect(17, top + 2, 4, 1, L.shirt(.5, 0, 0)); P.rect(19, top + 3, 1, bot - top - 4, L.coat(.25, 0, 0));   // fermuar
+    for (let k = 0; k < 6; k++) P.set(16 + (k >> 1), top + k, hex('#2a5ad0')); P.rect(17, top + 6, 3, 4, hex('#f2f2f6')); P.rect(18, top + 7, 1, 1, hex('#c03030')); }   // boyun kartı
   P.rect(shL - 1, bot - 1, shR - shL + 3, 1, L.coat(.15, 0, 0));
   // —— Baş ——
   const look = p.look || 0;
@@ -131,7 +132,7 @@ const BASE = {
   sit0: { sit: 1, arm: 'desk' }, sit1: { sit: 1, arm: 'desk', bob: 1 }, sitBlink: { sit: 1, arm: 'desk', blink: 1 },
   sitSweat: { sit: 1, arm: 'desk', sweat: 1 }, sitSweat1: { sit: 1, arm: 'desk', sweat: 1, bob: 1 }, sitHead: { sit: 1, arm: 'head', sweat: 1 },
   sitPaper: { sit: 1, arm: 'paper' }, sitPaper1: { sit: 1, arm: 'paper', bob: 1 }, sitLook: { sit: 1, arm: 'desk', look: 1 },
-  help: { kneel: 1, arm: 'help' }, lie: { lie: 1, reach: 1 }, lie1: { lie: 1, reach: .7 },
+  help: { kneel: 1, arm: 'help' }, paper: { arm: 'paper' }, lie: { lie: 1, reach: 1 }, lie1: { lie: 1, reach: .7 },
 };
 
 function atlas(table, L) {

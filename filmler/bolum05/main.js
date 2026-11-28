@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { makePost } from './post_ts.js';
 import { DUR, shotAt, T } from './story.js';
-import { buildCity, buildGate, buildOffice } from './sets.js';
+import { buildCity, buildOffice } from './sets.js';
 import { drawOverlay, overlayReady, TEXTS } from './ui.js';
 
 const W = 1080, H = 1920, Q = new URLSearchParams(location.search);
@@ -14,8 +14,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.getElementById('stage').appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(36, W / H, .3, 2000);
-const sets = { city: buildCity(), office: buildOffice(), gate: buildGate() };
-const SET_OF = { recap: 'city', street: 'city', office: 'office', sepia: 'office', secret: 'office', gate: 'gate', choice: 'gate' };
+const sets = { city: buildCity(), office: buildOffice() };
+const SET_OF = { recap: 'city', sepia: 'city', street: 'city', office: 'office', choice: 'office' };
 const post = makePost(renderer, sets.office.scene, camera, W, H, { ssaa: SS });
 const V = post.vig.uniforms;
 if (Q.has('nobloom')) post.bloom.enabled = false;

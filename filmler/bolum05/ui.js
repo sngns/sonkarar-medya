@@ -1,5 +1,5 @@
 // 2D katman (1080×1920): üst bölüm bandı, bölüm kartı, diyalog kutusu, iç ses / anlatıcı altyazısı, oy kartı, seçim menüsü, geçişler
-import { VO, T, VOTE, CHOICE, EP, TITLE, CARD, SEPIA, ITEM, FADES } from './story.js';
+import { DUR, VO, T, VOTE, CHOICE, EP, TITLE, CARD, SEPIA, ITEM, FADES } from './story.js';
 
 const cv = document.getElementById('ov'), g = cv.getContext('2d');
 const W = 1080, H = 1920;
@@ -142,7 +142,7 @@ function itemBox(t) {
 function blackout(t) {
   let a = 0;
   for (const [c, o, i] of FADES) { if (t < c && t > c - o) a = Math.max(a, ss((t - (c - o)) / o)); if (t >= c && t < c + i) a = Math.max(a, 1 - ss((t - c) / i)); }
-  a = Math.max(a, ss(seg(t, 59.4, 60))); if (a > 0) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(0, 0, W, H); }
+  a = Math.max(a, ss(seg(t, DUR - .6, DUR))); if (a > 0) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(0, 0, W, H); }
 }
 // kapı açılışında koridor ışığı patlaması
 function flash(t) { const a = Math.max(0, Math.exp(-(t - T.doorOpen - .25) / .25)) * (t > T.doorOpen + .25 ? .35 : 0); if (a > .01) { g.fillStyle = `rgba(255,236,190,${a})`; g.fillRect(0, 0, W, H); } }

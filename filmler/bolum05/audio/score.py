@@ -2,7 +2,7 @@
 # Çıktı: music.wav ve sfx.wav (48 kHz stereo, 60 sn)
 import numpy as np, soundfile as sf, os
 from scipy.signal import butter, sosfilt
-SR = 48000; DUR = 60.0; N = int(SR * DUR); B = 60 / 96
+SR = 48000; DUR = 75.0; N = int(SR * DUR); B = 60 / 96
 OUT = os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(3)
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -68,49 +68,39 @@ def bell(m, d=3):
 
 M = Track()
 motif = [74, 77, 81, 79, 77, 76, 74]
-prog = [[50, 57, 62, 65, 69], [46, 53, 58, 62, 65], [41, 48, 53, 57, 60], [48, 55, 60, 64, 67]]
 bar = 4 * B
-# 0–4.4 kanca: çan + yükselen pad
-M.add(bell(86), 0.2, .5); M.add(pad([46, 53, 58, 62], 4.4, 1600, .09, .3), 0)
-for i, m in enumerate(motif[:4]): M.add(celesta(m), .6 + i * B * .5, .45)
-# 4.4–13.5 sokak: harp ostinato + davul
-for k in range(4):
-    ch = prog[k % 4]; base = 4.4 + k * bar
-    if base >= 13.5: break
-    M.add(pad(ch[:4], bar + .3, 1600, .07, .4), base)
-    for j, q in enumerate([0, 2, 3, 4, 3, 2, 1, 2]):
-        ts = base + j * B / 2
-        if ts < 13.5: M.add(harp(ch[q] + 12), ts, .45, pan=-.3 + .6 * (j / 7))
-    for j in range(4):
-        ts = base + j * B
-        if ts < 13.5: M.add(framedrum(), ts, .4 if j % 2 == 0 else .25)
-# 13.5–25 ofis: gerilim → 18.3 kapı, koro+boynuz
-M.add(strings([50, 57, 62, 65], 4.6), 13.5); M.add(timpani(38), 18.3, .6)
-for base, ch in [(18.6, [41, 53, 57, 60]), (21.1, [46, 53, 58, 62])]:
-    M.add(choir(ch, 2.8, .1), base); M.add(pad(ch, 2.7, 2200, .08, .4), base)
-M.add(horn(65, 1.6), 18.8); M.add(horn(69, 2.4), 21.2)
-# 25–30 sepya
-for j, m in enumerate([62, 65, 69, 67, 65, 62, 60, 58]): M.add(harp(m, 3), 25.2 + j * B * .95, .35)
-# 30–32.5 kart
-M.add(timpani(34), 30.0, .6); M.add(pad([46, 53, 58, 62], 2.6, 1600, .1, .3), 30.0)
-# 32.5–42 sır: alçak yaylı + saat
-M.add(strings([38, 50, 53, 57], 9.5, .09), 32.5)
-for i, ts in enumerate(np.arange(32.5, 41.8, B)): M.add(tick(i % 2 == 0), ts, .5)
-# 42–50 kapı: tik hızlanır
-ts = 42.0; step = B
-while ts < 49.6: M.add(tick(int(ts * 10) % 2 == 0), ts, .55); ts += step; step = max(B / 2.2, step * .97)
-M.add(strings([38, 45, 50], 8, .08), 42.0); M.add(timpani(33), 48.8, .5)
-# 50–60 seçim
-M.add(pad([50, 57, 62, 65], 10, 1400, .09, 1.0), 50.0)
+# 0–5.5 kanca: tek çan + celesta motifi, alçak pad
+M.add(bell(81), 0.2, .45); M.add(pad([50, 57, 62, 65], 5.5, 1300, .08, .6), 0)
+for i, m in enumerate(motif): M.add(celesta(m), .8 + i * B * .6, .4)
+# 5.5–12 sepya: seyrek harp
+for j, m in enumerate([62, 65, 69, 67, 65, 62, 60]): M.add(harp(m, 3), 5.8 + j * B * 1.4, .3)
+# 12–40 sokak: sakin harp ostinatosu, yarım tempoda; kapı açılınca yaylı
+prog = [[50, 57, 62, 65, 69], [46, 53, 58, 62, 65], [41, 48, 53, 57, 60], [45, 52, 57, 61, 64]]
+k = 0; base = 12.0
+while base < 19.0:
+    ch = prog[k % 4]; M.add(pad(ch[:4], bar * 1.2, 1400, .06, .8), base)
+    for j, q in enumerate([0, 2, 3, 4]): M.add(harp(ch[q] + 12), base + j * B, .32)
+    base += bar; k += 1
+M.add(strings([50, 57, 62, 65], 9.0, .08), 19.6); M.add(strings([46, 53, 58, 62], 8.0, .08), 28.4)
+M.add(strings([45, 52, 57, 61], 7.0, .1), 32.6); M.add(timpani(33), 37.4, .4)
+# 40–64 ofis: saat tikleri + alçak yaylı; yalnız kalınca gerilim
+for i, ts in enumerate(np.arange(40.4, 52.8, B)): M.add(tick(i % 2 == 0), ts, .4)
+M.add(strings([38, 50, 53], 12, .07), 40.4)
+M.add(strings([38, 45, 50, 53], 11.5, .1), 52.5)
+for i, ts in enumerate(np.arange(53.0, 63.8, B * 2)): M.add(tick(True), ts, .5)
+M.add(bell(86), 56.6, .45); M.add(timpani(31), 60.2, .5)
+# 64–75 seçim: celesta motifi
+M.add(pad([50, 57, 62, 65], 11, 1400, .09, 1.0), 64.0)
 for r in range(2):
-    for i, m in enumerate(motif): M.add(celesta(m), 50.4 + r * 4.6 + i * B * .5, .5, pan=.2 * ((i % 2) * 2 - 1))
-M.add(bell(81), 56.0, .4)
+    for i, m in enumerate(motif): M.add(celesta(m), 64.4 + r * 5.0 + i * B * .5, .5, pan=.2 * ((i % 2) * 2 - 1))
+M.add(bell(81), 69.0, .4)
 music = M.st()
-fade = np.ones(N); fade[int(58.8 * SR):] = np.linspace(1, 0, N - int(58.8 * SR)); music *= fade[:, None]
+fade = np.ones(N); fade[int(73.8 * SR):] = np.linspace(1, 0, N - int(73.8 * SR)); music *= fade[:, None]
 music /= np.abs(music).max() + 1e-9; music *= .8
 
 # —— Efektler ——
 S = Track()
+T_KNOCK = 17.6
 def amb_city(d): x = lp(noise(d), 500) * .5 + bp(noise(d), 1500, 4000) * .05; return x * adsr(len(x), .4, .4)
 def amb_room(d): x = lp(noise(d), 180) * .5 + np.sin(2 * np.pi * 60 * tt(d)) * .02; return x * adsr(len(x), .3, .3)
 def birds(t0, t1):
@@ -138,15 +128,20 @@ def paper():
 def doorslide(d=.8):
     t = tt(d); return (bp(noise(d), 300, 1500) * .3 + np.sin(2 * np.pi * 120 * t) * .05) * adsr(len(t), .1, .3)
 
-S.add(amb_city(13.5), 0, .45); birds(0, 13.5); S.add(chime(), 4.8); S.add(chime(), 8.4)
-for k in range(7): S.add(step(), 4.5 + k * .4, .35)
-t = tt(.4); S.add(bp(noise(.4), 400, 2500) * np.exp(-t * 12) * .4, 6.5, .6)   # apartman kapısı
-for k in range(6): S.add(step(), 11.1 + k * .35, .35, pan=-.4)
-S.add(amb_room(16.5), 13.5, .45); S.add(chime(), 14.0); S.add(handle(), 17.4, .9); S.add(creak(1.0), 17.6, .8); S.add(chime(), 18.6)
-S.add(amb_room(5) * .6, 25.0, .3); S.add(chime(), 25.4); S.add(whoosh(.8), 29.7, .5)
-S.add(amb_room(9.5), 32.5, .4); S.add(chime(), 32.9)
-S.add(amb_city(18), 42.0, .4); birds(42.0, 60.0); S.add(chime(), 42.5)
-for ts in np.arange(52.3, 60, 1.25): S.add(tick(), ts, .4)
+S.add(amb_city(12), 0, .45); birds(0, 12)
+S.add(amb_city(28), 12.0, .45); birds(12.0, 40.0)
+for k in range(13): S.add(step(), 12.2 + k * .4, .3, pan=-.5 + k * .07)
+for k in range(3): t = tt(.18); S.add((bp(noise(.18), 150, 900) * np.exp(-t * 30) + np.sin(2 * np.pi * 110 * t) * np.exp(-t * 25) * .5) * .6, T_KNOCK + k * .42, .9)
+S.add(creak(1.2), 19.4, .6); S.add(chime(), 20.4); S.add(chime(), 23.8)
+for k in range(5): S.add(paper(), 24.0 + k * .45, .5)
+S.add(paper(), 37.6, .9)
+S.add(amb_room(24), 40.0, .45); S.add(handle(), 39.7, .7); S.add(creak(.8), 39.9, .5)
+for k in range(4): S.add(step(False), 40.0 + k * .4, .35, pan=-.5)
+S.add(chime(), 41.2); S.add(chime(), 47.2)
+for k in range(7): S.add(step(False), 51.0 + k * .45, .3, pan=-.3 - k * .05)
+S.add(handle(), 53.0, .5); S.add(creak(.7), 53.2, .4)
+S.add(paper(), 56.2, .9); S.add(paper(), 56.7, .7)
+for ts in np.arange(65.5, 75, 1.25): S.add(tick(), ts, .4)
 sfx = S.st(); sfx /= np.abs(sfx).max() + 1e-9; sfx *= .7
 sf.write(os.path.join(OUT, 'music.wav'), music.astype(np.float32), SR)
 sf.write(os.path.join(OUT, 'sfx.wav'), sfx.astype(np.float32), SR)

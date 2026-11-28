@@ -1,0 +1,26 @@
+[note] WebGL runs on software rendering (ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+w1 0/720  1s
+w0 0/720  5s
+w1 60/720  13s
+w0 60/720  220s
+w1 120/720  227s
+w0 120/720  432s
+w1 180/720  441s
+w0 180/720  649s
+w1 240/720  664s
+w0 240/720  864s
+w1 300/720  882s
+w0 300/720  1071s
+w1 360/720  1091s
+w0 360/720  1282s
+w1 420/720  1307s
+w0 420/720  1497s
+w1 480/720  1525s
+w0 480/720  1714s
+w1 540/720  1744s
+w0 540/720  1938s
+w1 600/720  1963s
+w0 600/720  2154s
+w1 660/720  2178s
+w0 660/720  2370s
+done /home/claude/sonkarar-medya/filmler/bolum05/out/video.mp4 1440 frames 2574s

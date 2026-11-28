@@ -87,6 +87,9 @@ export function buildCity() {
   const hero = makeChar('hero'), amca = makeChar('amca'), murat = makeChar('murat'); scene.add(hero.root, amca.root, murat.root);
   const aptDoor = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.3, .08), solid('#4a2e1c', { r: .6 })); aptDoor.position.set(4.5, 1.37, -8.98); scene.add(aptDoor);
   const aptLamp = new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .1), solid('#ffe0a0', { em: '#ffd080', ei: 1.5 })); aptLamp.position.set(4.5, 2.8, -8.92); scene.add(aptLamp);
+  const bin = new THREE.Mesh(new THREE.CylinderGeometry(.26, .22, .8, 10), solid('#3a4a3a', { m: .3 })); bin.position.set(2.7, .62, -4.5); bin.castShadow = true; scene.add(bin);
+  const doorDark = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.3), solid('#140e0a', { em: '#2a1a0c', ei: .4 })); doorDark.position.set(4.5, 1.37, -8.99); scene.add(doorDark);
+  const doorStep = new THREE.Mesh(new THREE.BoxGeometry(1.6, .12, .6), solid('#8a8478')); doorStep.position.set(4.5, .28, -8.7); scene.add(doorStep);
   amca.root.position.set(-.2, .22, -2.7); hero.root.position.set(-1.05, .22, -2.75);
   const fill = frontFill(scene, '#fff0d8', 1.2, 7);
   // sabah tozu
@@ -95,25 +98,38 @@ export function buildCity() {
   const cam = track([[6, [12, 19, 27]], [11, [7, 15.5, 22.5]], [14, [5, 14, 20.5]], [17, [5, 16.5, 23.5]]]);
   const look = track([[6, [1, 1, -3]], [11, [-.5, .8, -3]], [17, [-.5, 1.3, -3.5]]]);
   return { scene, hero, update(t, shot, camera, post) {
-    const id = shot.id;
+    const id = shot.id, sep = id === 'sepia';
     let cp, lk;
-    if (id === 'recap') { const k = seg(t, 0, 5.0); cp = [lerp(4.2, 3.4, k), lerp(6.2, 5.6, k), lerp(9.8, 8.8, k)]; lk = [-.4, 1.3, -4.0]; }
-    else { cp = track([[5.0, [7, 8, 7]], [8.6, [6.4, 5.4, 2.6]], [14.2, [5.6, 5.8, 3.2]]])(t); lk = track([[5.0, [1.6, 1, -6.5]], [8.6, [3.9, 1.1, -8.1]], [14.2, [3.0, 1.1, -7.6]]])(t); }
+    if (id === 'recap') { const k = seg(t, 0, 5.5); cp = [lerp(4.6, 3.6, k), lerp(6.4, 5.4, k), lerp(10.2, 8.6, k)]; lk = [-.2, 1.2, -4.0]; }
+    else if (sep) { const k = seg(t, 5.5, 12); cp = [lerp(5.2, 4.6, k), lerp(5.6, 5.0, k), lerp(7.6, 6.8, k)]; lk = [1.9, 1.1, -4.3]; }
+    else { cp = track([[12, [3.4, 6.2, 4.6]], [17, [7.4, 6.0, 3.4]], [20, [7.0, 5.2, 1.8]], [32, [6.3, 4.6, 0.4]], [40, [6.0, 4.4, -0.2]]])(t); lk = track([[12, [-.4, 1.1, -7.4]], [17, [3.0, 1.1, -7.8]], [20, [3.9, 1.2, -8.1]], [40, [3.9, 1.15, -8.1]]])(t); }
     camera.fov = 34; camera.position.set(...cp); camera.lookAt(...lk); camera.updateProjectionMatrix();
-    bus.visible = false; wallet.visible = false; amca.root.visible = false;
-    let hx = -.4, hz = -4.0, hf = 'fwd';
+    bus.visible = false; amca.root.visible = false;
+    wallet.visible = false;
+    let hx = -.4, hz = -4.0, hf = 'fwd', flip = false;
+    if (sep) { hx = 2.0; hz = -4.2; hf = t < 8.5 ? 'fwd' : (t < 10.5 ? 'point' : 'head'); }
     if (id === 'street') {
-      const u = seg(t, 5.0, 7.8); hx = lerp(-.4, 3.4, u); hz = lerp(-4.0, -7.9, u); hf = u < 1 ? walk(t, 12) : (t < 8.7 ? 'fwd' : 'idle0');
-      if (t > 12.3) { const v = seg(t, 12.3, 14.2); hx = lerp(3.4, -3, v); hz = lerp(-7.9, -5, v); hf = walk(t, 14); }
+      const u = seg(t, 12.0, 17.2); hx = lerp(-3.2, 3.5, u); hz = -7.7;
+      hf = u < 1 ? walk(t, 7) : (t < T.knock ? 'idle0' : t < T.knock + 1.2 ? (Math.floor(t * 6) % 2 ? 'fwd' : 'idle0') : (t > 38.6 ? 'fwd' : (t > 26.4 && t < 29 ? 'point' : blinkOr(t, idle(t)))));
     }
-    hero.root.position.set(hx, .22, hz); hero.frame(hf); hero.face(camera, id === 'street' && t > 12.3);
-    murat.root.visible = id === 'street' && t > T.muratOut;
-    murat.root.position.set(lerp(4.5, 4.4, seg(t, T.muratOut, T.muratOut + .6)), .22, lerp(-8.85, -8.3, seg(t, T.muratOut, T.muratOut + .8)));
-    murat.frame(t > 8.8 && t < 12.3 ? (Math.floor(t * 2.5) % 2 ? 'up' : 'up1') : (t < 8.7 ? 'head' : 'idle0')); murat.face(camera, true);
-    fill.position.copy(hero.root.position).add(V3(.8, 1.4, 2));
+    hero.root.position.set(hx, .22, hz); hero.frame(hf); hero.face(camera, flip);
+    // kapı açılır (içeri kayar), Murat Demir eşikte
+    const open = id === 'street' ? ss(seg(t, T.doorOpen, T.doorOpen + .8)) : 0;
+    aptDoor.position.set(4.5 + open * 1.05, 1.37, -8.98 - open * .02);
+    murat.root.visible = id === 'street' && t > T.doorOpen + .3;
+    murat.root.position.set(4.6, .32, lerp(-9.1, -8.55, seg(t, T.doorOpen + .3, T.doorOpen + 1.3)));
+    let mf = 'idle0';
+    if (t > 23.6 && t < 26.4) mf = Math.floor(t * 2) % 2 ? 'paperA' : 'paperB';
+    else if (t > 29.4 && t < 32.4) mf = 'point';
+    else if (t > 32.4 && t < 37.2) mf = Math.floor(t * .8) % 2 ? 'head' : 'idle0';
+    else if (t > 37.9) mf = 'fwd';
+    murat.frame(mf.startsWith('paper') ? 'paper' : mf); murat.face(camera, true);
+    fill.position.copy(hero.root.position).add(V3(1.2, 1.4, 2));
     dust.userData.update?.(t);
-    post.dof.focus = camera.position.distanceTo(hero.root.position.clone().add(V3(0, .8, 0))); post.dof.aper = 300; post.dof.maxCoc = 14;
-    post.vig.uniforms.warm.value = .14; post.vig.uniforms.amt.value = .5; post.bloom.threshold = .92; post.bloom.strength = .35;
+    const foc = (id === 'street' && t > 23.6 && t < 39) ? V3(4.0, .9, -8.1) : hero.root.position.clone().add(V3(0, .8, 0));
+    post.dof.focus = camera.position.distanceTo(foc); post.dof.aper = 300; post.dof.maxCoc = 14;
+    const V = post.vig.uniforms; V.warm.value = .14; V.amt.value = .5; post.bloom.threshold = .92; post.bloom.strength = .35;
+    if (sep) { V.sat.value = .05; V.warm.value = .55; V.amt.value = .85; }
   } };
 }
 
@@ -178,6 +194,7 @@ export function buildOffice() {
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(.62, .38), solid('#2a4a6a', { em: '#4a7aa8', ei: .8 })); scr.position.set(.81, 1.16, -.1); scr.rotation.y = -Math.PI / 2; desk.add(scr);
   const paper = new THREE.Mesh(new THREE.BoxGeometry(.3, .02, .4), solid('#f2eee4')); paper.position.set(-.2, .88, .1); paper.rotation.y = .3; desk.add(paper);
   const cup = new THREE.Mesh(new THREE.CylinderGeometry(.05, .045, .11, 10), solid('#c84a3a')); cup.position.set(-.7, .93, -.3); desk.add(cup);
+  const envelope = new THREE.Mesh(new THREE.BoxGeometry(.28, .015, .18), solid('#e6d6b0')); envelope.position.set(-.55, .885, .05); envelope.visible = false; desk.add(envelope);
   desk.position.set(.4, 0, -1.6); desk.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(desk);
   const chairM = solid('#2a2a30'); for (const x of [-.95, 1.75]) { const c = new THREE.Group(); c.add(new THREE.Mesh(new THREE.BoxGeometry(.5, .08, .5), chairM).translateY(.48)); c.add(new THREE.Mesh(new THREE.BoxGeometry(.06, .7, .5), chairM).translateY(.85).translateX(x < 0 ? -.24 : .24)); c.add(new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .44, 6), chairM).translateY(.22)); c.position.set(x, 0, -1.6); c.traverse(o => o.isMesh && (o.castShadow = true)); scene.add(c); }
   // raf + bitki + çerçeve
@@ -195,30 +212,29 @@ export function buildOffice() {
   const fill = frontFill(scene, '#ffe4c0', 1.4, 7);
   const dust = particles(60, (i, t, o) => { const R = mulberry(i + 3); o.x = R() * 3 + .2 + Math.sin(t * .3 + i) * .2; o.y = 1 + R() * 2.2 + Math.sin(t * .2 + i * 3) * .15; o.z = -3.4 + R() * 2.5; o.a = .45 * (.5 + .5 * Math.sin(t * .9 + i)); o.s = .03; o.r = 1; o.g = .92; o.b = .75; }, { soft: true }); scene.add(dust);
   return { scene, hero, update(t, shot, camera, post) {
-    const id = shot.id, sep = id === 'sepia', sec = id === 'secret';
-    let cp, lk = [-.6, 1.05, -1.7];
-    if (id === 'office') cp = track([[14.2, [2.6, 5.2, 8.2]], [18.2, [2.0, 4.6, 7.4]], [19.4, [1.6, 4.4, 7.0]], [25, [1.9, 4.6, 7.4]]])(t), lk = track([[14.2, [.2, 1.05, -1.6]], [18.2, [-.4, 1.05, -1.7]], [19.4, [-.6, 1.1, -1.7]], [25, [-.4, 1.05, -1.6]]])(t);
-    else if (sep) cp = [2.2, 4.8, 7.6], lk = [-1.0, 1.05, -1.7];
-    else cp = track([[32.5, [1.0, 3.6, 6.2]], [42, [.4, 3.0, 5.0]]])(t), lk = [-1.1, 1.1, -.7];
+    const id = shot.id;
+    let cp, lk;
+    if (id === 'office') { cp = track([[40, [2.8, 5.6, 9.0]], [50, [2.4, 5.2, 8.2]], [53, [1.6, 4.4, 6.8]], [64, [1.0, 3.6, 5.6]]])(t); lk = track([[40, [-.4, 1.05, -1.7]], [50, [-.2, 1.05, -1.7]], [53, [-.7, 1.0, -1.6]], [64, [-.8, 1.0, -1.6]]])(t); }
+    else { cp = track([[64, [1.0, 3.6, 5.6]], [75, [1.8, 4.8, 7.6]]])(t); lk = [-.7, 1.0, -1.6]; }
     camera.fov = 36; camera.position.set(...cp); camera.lookAt(...lk); camera.updateProjectionMatrix();
-    amca.root.visible = false;
-    if (!sec) {
-      hero.root.position.set(-.95, .02, -1.25); hero.frame(t < 18.6 || sep ? (Math.floor(t * 1.4) % 2 ? 'head' : 'idle0') : (t > 22 ? 'idle1' : 'idle0')); hero.face(camera);
-      ali.root.visible = true; ali.root.position.set(1.75, .02, -1.65);
-      ali.frame(sep ? 'idle0' : (t < 17.6 ? (Math.floor(t * 2) % 2 ? 'point' : 'idle0') : 'idle0')); ali.face(camera, true);
-      const open = sep ? 1 : ss(seg(t, T.muratIn - .9, T.muratIn)); doorG.rotation.y = -open * 1.35; hall.intensity = open * 55; hallGlow.material.emissiveIntensity = open * 2.2;
-      murat.root.visible = open > .2; const u = sep ? 1 : seg(t, T.muratIn, T.muratIn + 1.6);
-      murat.root.position.set(lerp(-4.6, -2.3, u), .02, -1.85);
-      murat.frame(sep ? (t > 27 ? 'cross' : 'idle0') : (u > 0 && u < 1 ? walk(t) : (t > 18.6 && t < 24 ? 'point' : 'idle0'))); murat.face(camera);
-    } else {
-      ali.root.visible = false; doorG.rotation.y = 0; hall.intensity = 0; hallGlow.material.emissiveIntensity = 0;
-      murat.root.visible = true; murat.root.position.set(-.5, .02, -.75); murat.frame(t > 33 && t < 40.6 ? (Math.floor(t * 1.6) % 2 ? 'point' : 'idle0') : 'idle0'); murat.face(camera, true);
-      hero.root.position.set(-1.8, .02, -.6); hero.frame(t > 38 ? 'head' : idle(t)); hero.face(camera);
-    }
+    amca.root.visible = false; murat.root.visible = false;
+    // kahraman: kapıdan girer, ayakta azar işitir, oturur, zarfı çıkarır
+    let hx = -.95, hz = -1.55, hf = 'sit0';
+    if (t < 50.2) { const u = seg(t, 40.0, 41.4); hx = lerp(-3.4, -1.5, u); hz = lerp(-1.9, -1.0, u); hf = u < 1 ? walk(t) : (t > 45.8 && t < 47.3 ? 'fwd' : blinkOr(t, 'head')); }
+    else if (t < 56.4) hf = t < 53 ? (((t % 3.7) < .12) ? 'sitBlink' : 'sit0') : 'sitSweat';
+    else hf = Math.floor(t * 1.2) % 2 ? 'sitPaper' : 'sitPaper1';
+    hero.root.position.set(hx, .02, hz); hero.frame(hf); hero.face(camera);
+    envelope.visible = false;
+    // Ali Bey: masada evrak, sonra kalkıp kapıdan çıkar
+    let ax = 1.75, az = -1.65, af = t < 47 ? (Math.floor(t * 1.4) % 2 ? 'sitPaper' : 'sitPaper1') : 'sitLook', aflip = true;
+    if (t > 47.6 && t < 50.4) af = t > 48.2 ? 'point' : 'sitLook';
+    if (t >= T.aliOut) { const v = seg(t, T.aliOut, T.aliOut + 3.2); ax = lerp(1.75, -4.4, v); az = lerp(-1.65, -1.9, v); af = v < 1 ? walk(t) : 'idle0'; }
+    ali.root.visible = !(t > T.aliOut + 3.0); ali.root.position.set(ax, .02, az); ali.frame(af); ali.face(camera, aflip);
+    const open = ss(seg(t, 39.6, 40.4)) * (1 - ss(seg(t, 41.6, 42.4))) + ss(seg(t, T.aliOut + 2.2, T.aliOut + 2.8)) * (1 - ss(seg(t, T.aliOut + 3.4, T.aliOut + 4.0)));
+    doorG.rotation.y = -open * 1.35; hall.intensity = open * 45; hallGlow.material.emissiveIntensity = open * 2.0;
     fill.position.set(-.2, 1.6, .6); dust.userData.update?.(t);
-    const foc = (id === 'office' && t > 18.6 && t < 24) ? murat.root.position : hero.root.position;
-    post.dof.focus = camera.position.distanceTo(foc.clone().add(V3(0, .8, 0))); post.dof.aper = 240; post.dof.maxCoc = 14;
-    const V = post.vig.uniforms; V.amt.value = .6; V.warm.value = .16; post.bloom.threshold = .9; post.bloom.strength = .4;
-    if (sep) { V.sat.value = .05; V.warm.value = .55; V.amt.value = .85; }
+    const foc = (t > 41 && t < 50.2 && (t < 45.8 || t > 47.6)) ? V3(1.75, .9, -1.65) : hero.root.position.clone().add(V3(0, .8, 0));
+    post.dof.focus = camera.position.distanceTo(foc); post.dof.aper = 220; post.dof.maxCoc = 14;
+    const V = post.vig.uniforms; V.amt.value = t > 53 ? .75 : .6; V.warm.value = .16; post.bloom.threshold = .9; post.bloom.strength = .4;
   } };
 }

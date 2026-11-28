@@ -1,27 +1,26 @@
 {
  "bolum": 5,
- "baslik": "Yeni Müdür",
+ "baslik": "Mühürlü Zarf",
  "hikaye_no": "2 (2. bölüm)",
  "onceki_oy": "Bölüm 4: B (sahibine götür). YouTube: 1 A, 2 B (Cansu 2 yorum = 1 oy). Instagram: 0 yorum. TikTok devre dışı.",
- "hikaye": "Kanca: 'Cüzdanı sahibine götürdüm… ama sahibi kim çıktı, tahmin bile edemezsiniz!' Kerem cüzdanı Lale Sk.'ta Murat Demir'e verir, işe geç kalır; Ali Bey azarlar; Murat Bey girer: yeni genel müdür. A'yı seçseydin: 'Bu sabah cüzdanım çalındı, içinde beş bin lira vardı…' Öğle: Murat Bey sır verir — Hüseyin Bey emekli oluyor, şirketi oğluna değil Murat'a bırakıyor. Kapıda Cem (amcanın oğlu, güvenlik): 'Seni içeri ben soktum. Babam şirketi kime bırakıyor?'",
+ "hikaye": "Kanca: 'O kapıyı çalmasaydım… bu hikâye bambaşka olurdu.' A'yı seçseydin: kimlik çöpe, 'o yüz aklımdan hiç çıkmayacaktı'. Kerem Lale Sk. 7'ye yürür, kapıyı çalar; Murat Demir (60'larında, gözlüklü, eski şoför) parayı sayar, Kerem'in Atlas kartını görür: 'Yirmi yıl Hüseyin Bey'in şoförüydüm. Geçen ay çıkardılar… bir şey gördüm diye.' Zarf verir: 'Kimseye gösterme.' Ofiste Ali Bey: 'İlk gün, kırk dakika.' Hüseyin Bey öğleden sonra görüşecek. Kerem yalnız: zarfın üzerinde 'Hüseyin Bey'e değil… Cem'e ver.'",
  "secenekler": {
-  "A": "Cem'e gerçeği söyle",
-  "B": "Sırrı sakla"
+  "A": "Zarfı aç",
+  "B": "Cem'e götür"
  },
  "ab_etiketleri": {
-  "A": "A · GERÇEĞİ SÖYLE",
-  "B": "B · SIRRI SAKLA"
+  "A": "A · ZARFI AÇ",
+  "B": "B · CEM'E GÖTÜR"
  },
- "devam_fikri": "Bölüm 6 (hikâye 2 finali): A kazanırsa Cem babasıyla konuşur, ortaya çıkar ki Hüseyin Bey bilerek Murat'a test etmiş — sır yalandı, Kerem'in sadakatini değil dürüstlüğünü ölçüyordu… B kazanırsa Cem kırılır ama sonra Murat'ın şirketi satmayı planladığı ortaya çıkar. Sonra yeni hikâye.",
+ "devam_fikri": "Bölüm 6 (hikâye 2 finali): Zarfın içeriği Murat'ın gördüğü şey — ekilen tohum: Hüseyin Bey'i birileri (şirket içinden) yanıltıyor / Cem ile ilgili bir gerçek. A: Kerem okur, bilgiyi taşıyan kişi olur, Hüseyin Bey görüşmesinde ne yapacağı ikilemi. B: Cem zarfı açar, tepkisi. Tesadüf yok, yavaş tempo.",
  "sesler": {
   "kerem": "Naim Işık h1meLSDvtheYylUdAmYa",
-  "murat": "Doga IuRRIAcbQK5AQk1XevPj",
+  "murat": "Ergun Kalbak 0DihkedLJYKoWg7H1u4d",
   "ali": "Emrah Gx8RjNRz6Z45JG2TW83t",
-  "cem": "Bir Pare Sound J17lijyP1BHYcM7ld0Rg",
   "elevenlabs_flow": "hsXoDjHcshllSrCA2TDq"
  },
  "kaynak": "filmler/bolum05",
- "kontrol": "blackdetect/silencedetect/freezedetect temiz; -14.0 LUFS; 60.04 sn; konuşan karakterler kadrajda",
+ "kontrol": "blackdetect/silencedetect/freezedetect temiz; -14.0 LUFS; 75.04 sn; konuşan karakterler kadrajda",
  "yayin": {
   "durum": "ONAY BEKLİYOR — Metricool draft:true",
   "planlanan": "2026-11-28T19:00+03:00",
@@ -35,5 +34,6 @@
    "uuid": "-7536291848701001037"
   }
  },
- "oylar": null
+ "oylar": null,
+ "surum": "v2 — yavaş tempo, 4 sahne, 75 sn (Berkay geri bildirimi 2026-11-28)"
 }
