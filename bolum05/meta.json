@@ -22,13 +22,13 @@
  "kaynak": "filmler/bolum05",
  "kontrol": "blackdetect/silencedetect/freezedetect temiz; -14.0 LUFS; 75.04 sn; konuşan karakterler kadrajda",
  "yayin": {
-  "durum": "ONAY BEKLİYOR — Metricool draft:true 19:00",
+  "durum": "ONAYLANDI (Berkay, 2026-11-28 19:51) — draft:false, 20:00 otomatik yayın",
   "instagram": {
-   "id": 445520303,
+   "id": 445610246,
    "uuid": "4409840339786878747"
   },
   "youtube": {
-   "id": 445520324,
+   "id": 445610261,
    "uuid": "-7536291848701001037"
   }
  },
