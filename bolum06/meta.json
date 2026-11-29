@@ -23,7 +23,15 @@
  "kaynak": "filmler/bolum06",
  "kontrol": "blackdetect/silencedetect/freezedetect temiz; -13.9 LUFS; 75.04 sn; konuşan karakterler kadrajda",
  "yayin": {
-  "durum": "ONAY BEKLİYOR"
+  "durum": "ONAY BEKLİYOR — Metricool draft:true 19:00",
+  "instagram": {
+   "id": 446401933,
+   "uuid": "4174466152638988373"
+  },
+  "youtube": {
+   "id": 446401950,
+   "uuid": "-6501296261032426977"
+  }
  },
  "oylar": null
 }
