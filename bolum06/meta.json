@@ -1,0 +1,29 @@
+{
+ "bolum": 6,
+ "baslik": "Adın Neydi?",
+ "hikaye_no": "2 (3. bölüm — final kararı; Bölüm 7 sonuçla açılır, sonra yeni hikâye)",
+ "onceki_oy": "Bölüm 5: A (zarfı aç). YouTube: 2 A ('Aç zarfı' 29 Kas, 'A' 28 Kas), 1 B ('B' 28 Kas) — 28 Kas yorumlarının hangi videoya ait olduğu kesin değil. Instagram 0 yorum.",
+ "hikaye": "Kanca: 'Zarfı açtım… ve bu şirketteki en büyük yalanı öğrendim.' B'yi seçseydin: kapıda Cem mektubu okur, 'bir daha kimseye güvenmeyecekti'. Mektup (Murat'ın sesi): Hüseyin Bey'in unutkanlığı başladı, durakta düşmesi de ondan; Ali Bey bunu kullanıp kâğıt imzalatıyor; Murat bu yüzden çıkarıldı. Kerem: 'Durakta düştüğü gün… adımı iki kez sormuştu.' Öğleden sonra Hüseyin Bey: 'Gel evladım… Adın neydi senin?' Ali Bey evrak uzatır; 'Nereye imza atıyorum Ali?' – 'Her zamanki gibi efendim… en alta.'",
+ "secenekler": {
+  "A": "Hemen söyle (herkesin önünde)",
+  "B": "Sus, zarfı Cem'e götür"
+ },
+ "ab_etiketleri": {
+  "A": "A · HEMEN SÖYLE",
+  "B": "B · SUS, CEM'E GÖTÜR"
+ },
+ "devam_fikri": "Bölüm 7 açılışı (hikâye 2 kapanışı, ~25 sn): A → Kerem araya girer, Ali Bey inkâr eder, Hüseyin Bey kâğıdı okur ve Murat'ın adını hatırlar; Cem çağrılır, Ali gider; B → imza atılır, akşam Cem zarfı okur, ertesi gün… Azınlık sahnesi diğeri. Sonra yeni hikâye (yavaş tempo, tesadüfsüz).",
+ "sesler": {
+  "kerem": "Naim Işık h1meLSDvtheYylUdAmYa",
+  "murat": "Ergun Kalbak 0DihkedLJYKoWg7H1u4d",
+  "huseyin": "Seyfullah Kartal mF7tIc9VLrznhGooGjaT",
+  "ali": "Emrah Gx8RjNRz6Z45JG2TW83t",
+  "elevenlabs_flow": "6G3NmP2HKM2lrhrVmQPI"
+ },
+ "kaynak": "filmler/bolum06",
+ "kontrol": "blackdetect/silencedetect/freezedetect temiz; -13.9 LUFS; 75.04 sn; konuşan karakterler kadrajda",
+ "yayin": {
+  "durum": "ONAY BEKLİYOR"
+ },
+ "oylar": null
+}
