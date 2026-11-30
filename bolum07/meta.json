@@ -23,7 +23,15 @@
  "kaynak": "filmler/bolum07",
  "kontrol": "blackdetect/silencedetect temiz; freezedetect 33.5–36.6 (sepya, ses devam) ve 38.9–41.2 (hikâye kartı) bilinçli; -13.9 LUFS; 85.04 sn",
  "yayin": {
-  "durum": "ONAY BEKLİYOR"
+  "durum": "ONAY BEKLİYOR — Metricool draft:true 19:00",
+  "instagram": {
+   "id": 447877451,
+   "uuid": "-1856373275137848006"
+  },
+  "youtube": {
+   "id": 447877494,
+   "uuid": "-2271104417017018506"
+  }
  },
  "oylar": null
 }
