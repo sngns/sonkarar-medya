@@ -23,7 +23,10 @@ ctext(SAFE_T, f'BÖLÜM {ep}', font('Cinzel.ttf', 50, 600), '#e2c989')
 ctext(SAFE_T + 66, title, font('CormorantGaramond-Italic.ttf', 120, 600), '#f6f0e2')
 fh = font('Cinzel.ttf', 92, 800); lh = 108
 y0 = SAFE_B - 80 - lh * len(hook)
-for i, L in enumerate(hook): ctext(y0 + i * lh, L, fh, '#ffd88a')
+for i, L in enumerate(hook):
+    sz = 92; f = font('Cinzel.ttf', sz, 800)
+    while d.textlength(L, font=f) > 980 and sz > 50: sz -= 4; f = font('Cinzel.ttf', sz, 800)   # genişliğe sığdır
+    ctext(y0 + i * lh + (92 - sz) // 2, L, f, '#ffd88a')
 ctext(SAFE_B - 70, 'Son karar senin: A mı, B mi?', font('CormorantGaramond-Italic.ttf', 58, 600), '#f3ead6')
 im.save(out, quality=92)
 # önizleme: profil ızgarası kırpımı

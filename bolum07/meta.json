@@ -1,0 +1,29 @@
+{
+ "bolum": 7,
+ "baslik": "Sekiz Dakika",
+ "hikaye_no": "2 kapanış + 3 (1. bölüm)",
+ "onceki_oy": "Bölüm 6: A (hemen söyle). YouTube: Cansu 'Hemen söylede noluyo', 'A lütfen' (ayrıca tarihi belirsiz bir 'B'). Instagram 0 yorum. Etkileşim çok düşük.",
+ "hikaye": "Kerem 'İmzalamayın' der, Ali 'Sen karışma'; Kerem Murat'ın mektubunu verir. Hüseyin Bey Kerem'i hatırlamaz ama 'Murat'ı hatırlıyorum' der; 'Ali. Çık dışarı.' 'Cem'i çağır evladım… ve Murat'ı geri istiyorum.' B'yi seçseydin: imza atılır, ertesi sabah kapıda Cem yoktur. Hikâye 2 biter. Hikâye 3: bir hafta sonra cuma akşamı, Sinan (iş arkadaşı) annesi hastanede diye kartını 18:00'de okutmasını ister, kartı masaya bırakır; saat 17:52.",
+ "secenekler": {
+  "A": "Kartı okut",
+  "B": "Okutma"
+ },
+ "ab_etiketleri": {
+  "A": "A · KARTI OKUT",
+  "B": "B · OKUTMA"
+ },
+ "devam_fikri": "Bölüm 8: A → pazartesi İK (yeni) kamera kayıtlarını inceliyor; Sinan'ın annesi gerçekten hastanede mi? (ekili detay: Sinan'ın telefonu masada titriyordu — bu bölümde yok, sonraki bölümde geri dönüşle göster değil, yeni bilgi olarak Sinan'ın sosyal medyasında maç fotoğrafı?) B → Sinan kırılır ama… Yavaş tempo, tesadüfsüz.",
+ "sesler": {
+  "kerem": "Naim Işık h1meLSDvtheYylUdAmYa",
+  "huseyin": "Seyfullah Kartal mF7tIc9VLrznhGooGjaT",
+  "ali": "Emrah Gx8RjNRz6Z45JG2TW83t",
+  "sinan": "Eyyup Okan sqN4QwtcnanCCWx6TTYj",
+  "elevenlabs_flow": "oLiMSnIBzyc3eizYQsbP"
+ },
+ "kaynak": "filmler/bolum07",
+ "kontrol": "blackdetect/silencedetect temiz; freezedetect 33.5–36.6 (sepya, ses devam) ve 38.9–41.2 (hikâye kartı) bilinçli; -13.9 LUFS; 85.04 sn",
+ "yayin": {
+  "durum": "ONAY BEKLİYOR"
+ },
+ "oylar": null
+}
