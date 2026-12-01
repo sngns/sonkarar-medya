@@ -85,3 +85,11 @@ oy sonuçları).
 - Tesadüf zincirinden kaçın (her bölümde "o kişi meğer patronmuş" türü dönüş olmasın). Dönüşler önceki bölümde ekilmiş bir
   detaydan gelsin. Diyaloglar gündelik ve doğal olsun, açıklayıcı/kitapsı cümle kurma.
 - Sondaki ikilem karakterin yaşadığı küçük ama gerçek bir anla kurulsun; izleyici "ben ne yapardım" diye düşünsün.
+
+## SESLENDİRME KREDİSİ VE BEKLEYEN BÖLÜM (2026-12-01)
+- ElevenLabs ücretsiz plan: ayda 10.000 kredi, her ayın ~15'inde 21:01'de yenilenir. Bir bölüm ~600 kredi harcar (≈16 bölüm/ay).
+  Kredi bitince Berkay'ın kararı: krediler yenilenene kadar ARA (sessiz bölüm ya da başka TTS yok).
+- BEKLEYEN: Bölüm 8 "Bip Sesi" (filmler/bolum08) storyboard'u Berkay onayladı (2026-12-01), sadece seslendirme eksik.
+  Sinan "Günaydın" üretildi (voices/s1_raw.mp3). Eksik: Kerem n0, nb, n1, k1, p1, n3 (Naim Işık) ve Cem c1–c4 (Bir Pare Sound),
+  metinler story.js VO'da. 16 Aralık çalışmasında YENİ SENARYO YAZMA: önce Bölüm 8'i seslendir, render et, yayına hazırla
+  (Bölüm 7 oyu berabere → A ile devam, Berkay'a söylendi). ElevenLabs flow: jmU9yFCqvfgs9InPvaa5.
